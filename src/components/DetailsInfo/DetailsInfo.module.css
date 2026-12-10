@@ -1,0 +1,22 @@
+.info {
+  margin: 0;
+  display: grid;
+  gap: 20px;
+  min-width: 320px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  justify-items: start;
+}
+
+.row dt {
+  color: rgb(255 255 255 / 50%);
+}
+
+.row dd {
+  margin: 0;
+  color: var(--color-white);
+}

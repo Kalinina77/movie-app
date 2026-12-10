@@ -19,6 +19,7 @@
 body {
   background: rgb(20 16 37 / 100%);
   font-family: Nova, sans-serif;
+  overflow-x: hidden;
 }
 
 h2,

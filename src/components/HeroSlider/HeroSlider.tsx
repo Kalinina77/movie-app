@@ -2,11 +2,12 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, EffectCreative } from "swiper/modules";
 import styles from "./HeroSlider.module.css";
 import { usePopularMovies } from "../../hooks/usePopularMovies";
-import { getPosterUrl } from "../../api/movie";
+import { getPosterUrl } from "../../api/images";
 import "swiper/css";
 import "swiper/css/navigation";
 import { format, parseISO, isValid } from "date-fns";
 import "swiper/css/effect-creative";
+import { Link } from "react-router-dom";
 
 const getYear = (date: string) => {
   const parsed = parseISO(date);
@@ -37,11 +38,13 @@ const HeroSlider = () => {
           const poster = getPosterUrl(movie.poster_path);
           return (
             <SwiperSlide key={movie.id} className={styles.slide}>
-              <div className={styles.card}>
-                {poster && <img className={styles.poster} src={poster} alt={movie.title} />}
-                <p className={styles.title}>{movie.title}</p>
-                <span className={styles.badge}>{getYear(movie.release_date)}</span>
-              </div>
+              <Link to={`/movie/${movie.id}`}>
+                <div className={styles.card}>
+                  {poster && <img className={styles.poster} src={poster} alt={movie.title} />}
+                  <p className={styles.title}>{movie.title}</p>
+                  <span className={styles.badge}>{getYear(movie.release_date ?? "")}</span>
+                </div>
+              </Link>
             </SwiperSlide>
           );
         })}

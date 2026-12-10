@@ -4,7 +4,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import styles from "./CatalogRow.module.css";
 import MovieCard from "../MovieCard/MovieCard";
-import type { CatalogCard } from "../../api/movie";
+import type { CatalogCard } from "../../types/catalog";
 
 interface CatalogRowProps {
   title: string;
@@ -13,9 +13,12 @@ interface CatalogRowProps {
 
 const CatalogRow = ({ title, items }: CatalogRowProps) => (
   <section className={styles.row}>
-    <a className={styles.title} href="#">
-      {title}
-    </a>
+    <div className={styles.block__subtitle}>
+      <a className={styles.title} href="#">
+        {title}
+      </a>
+    </div>
+
     <Swiper
       modules={[Navigation]}
       slidesPerView={4}

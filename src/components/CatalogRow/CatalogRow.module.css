@@ -17,7 +17,7 @@
 
 .swiper img {
   margin-bottom: 10px;
-  max-width: 340px;
+  max-width: 100%;
   overflow: hidden;
   border-radius: 10px;
   width: 100%;
@@ -40,4 +40,9 @@
 
 .swiper div span {
   color: var(--color-red);
+}
+
+.block__subtitle {
+  display: flex;
+  justify-content: flex-start;
 }
