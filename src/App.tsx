@@ -1,19 +1,21 @@
-import React from "react";
 import "./styles/token.css";
 import "./styles/global.css";
 import "./styles/fonts.css";
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Catalog from "./components/Catalog";
+import { Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import DetailsPage from "./pages/DetailsPage";
+import Footer from "./components/Footer/Footer";
 
-function App() {
-  return (
+const App = () => (
+  <>
     <div className="container">
-      <Header />
-      <Hero />
-      <Catalog />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/:type/:id" element={<DetailsPage />} />
+      </Routes>
     </div>
-  );
-}
+    <Footer />
+  </>
+);
 
 export default App;

@@ -45,13 +45,13 @@ pre-push:
   parallel: true
   jobs:
     - name: typecheck
-      run: npx tsc --noEmit
+      run: ./node_modules/.bin/tsc --noEmit
 
     - name: lint
-      run: npx oxlint src
+      run: ./node_modules/.bin/oxlint src
 
     - name: format
-      run: npx oxfmt --check src
+      run: ./node_modules/.bin/oxfmt --check src
 
     - name: stylelint
-      run: npx stylelint "src/**/*.css"
+      run: ./node_modules/.bin/stylelint "src/**/*.css"

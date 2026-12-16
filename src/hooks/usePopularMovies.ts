@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
-import { fetchPopularMovies } from "../api/movie";
-import type { Movie } from "../types/movie";
+import { moviePopularList, type moviePopularListResponseSuccess } from "../api/generated/tmdb";
+
+type PopularMovie = NonNullable<moviePopularListResponseSuccess["data"]["results"]>[number];
 
 export function usePopularMovies() {
-  const [movies, setMovies] = useState<Movie[]>([]);
+  const [movies, setMovies] = useState<PopularMovie[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // для отмены если компонент размонтировался, вопрос как лучше через AbortController либо через флаг?
     const controller = new AbortController();
 
-    fetchPopularMovies(1, controller.signal)
-      .then(setMovies)
+    moviePopularList({ language: "ru-RU", page: 1 }, { signal: controller.signal })
+      .then((response) => {
+        const success = response as moviePopularListResponseSuccess;
+        setMovies(success.data.results ?? []);
+      })
       .catch((err: Error) => {
         if (err.name !== "AbortError") setError(err.message);
       })
